@@ -14,6 +14,8 @@ import { adminSettingsRouter, publicSettingsRouter } from "./routes/settings";
 import { adminSeoRouter, publicSeoRouter } from "./routes/seo";
 import { adminEmailSettingsRouter } from "./routes/email-settings";
 
+import { pageHtmlRouter } from "./routes/page-html";
+
 const app = express();
 // Railway (and most PaaS hosts) inject PORT and expect the app to bind to it.
 const PORT = Number(process.env.PORT ?? process.env.API_PORT ?? 5001);
@@ -45,6 +47,8 @@ app.use("/api/public", publicFormsRouter);
 app.use("/api/public", publicSettingsRouter);
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
+
+app.use(pageHtmlRouter);
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

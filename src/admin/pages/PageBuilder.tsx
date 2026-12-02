@@ -78,8 +78,7 @@ export default function PageBuilder() {
     if (pageSeoSaveTimer.current) clearTimeout(pageSeoSaveTimer.current);
     pageSeoSaveTimer.current = setTimeout(async () => {
       try {
-        const updated = await adminApi.updatePageSeo(pageSlug, patch);
-        setPage(updated);
+        await adminApi.updatePageSeo(pageSlug, patch);
         setSaveStatus("saved");
         refreshPreview();
       } catch {
@@ -108,6 +107,8 @@ export default function PageBuilder() {
   const handlePublish = async () => {
     setPublishing(true);
     try {
+      if (pageSeoSaveTimer.current) clearTimeout(pageSeoSaveTimer.current);
+      if (page) await adminApi.updatePageSeo(pageSlug, { metaTitle: page.metaTitle, metaDescription: page.metaDescription });
       Object.values(saveTimers.current).forEach(clearTimeout);
       await Promise.all(sections.map((section) => adminApi.updateSection(section.id, { content: section.content, enabled: section.enabled })));
       const res = await adminApi.publish(pageSlug);
